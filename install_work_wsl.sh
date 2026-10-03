@@ -176,7 +176,15 @@ nvm install --lts
 
 # ─── npm globals ──────────────────────────────────────────────────────────────
 echo "installing npm global packages..."
-npm install -g opencode-ai typescript typescript-language-server yaml-language-server pnpm
+npm install -g typescript typescript-language-server yaml-language-server pnpm
+
+# ─── opencode v2 ──────────────────────────────────────────────────────────────
+# opencode-ai on npm and opencode.ai/install still ship v1; v2 has its own installer.
+echo "installing opencode v2..."
+npm uninstall -g opencode-ai >/dev/null 2>&1 || true
+curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+mkdir -p ~/.local/bin
+ln -sf ~/.opencode/bin/opencode ~/.local/bin/opencode
 
 # ─── rtk ──────────────────────────────────────────────────────────────────────
 echo "installing rtk..."

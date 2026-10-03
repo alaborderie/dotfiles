@@ -153,8 +153,12 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
 nvm install --lts
 
-echo "Installing opencode..."
-npm install -g opencode-ai
+echo "Installing opencode v2..."
+# opencode-ai on npm and opencode.ai/install still ship v1; v2 has its own installer.
+npm uninstall -g opencode-ai >/dev/null 2>&1 || true
+curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+mkdir -p ~/.local/bin
+ln -sf ~/.opencode/bin/opencode ~/.local/bin/opencode
 
 echo "Installing rustup and stable toolchain..."
 if ! command -v rustup >/dev/null 2>&1 && [ ! -f "$HOME/.cargo/env" ]; then

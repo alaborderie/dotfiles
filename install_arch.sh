@@ -164,4 +164,4 @@ sudo sed -i 's/.*HibernateDelaySec=.*/HibernateDelaySec=900/g' /etc/systemd/slee
 echo ""
 echo "=== Arch Linux setup complete ==="
 echo "NOTE: Log out and back in for docker group and default shell changes to take effect."
-echo "NOTE: You may want to install opencode manually via npm (needs nvm/node)."
+echo "NOTE: opencode is not installed. For v2, run: curl -fsSL https://opencode.ai/v2/install | bash"

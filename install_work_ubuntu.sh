@@ -115,7 +115,14 @@ echo "    ~/.config/opencode/opencode.json  (JIRA_API_TOKEN, CONFLUENCE_API_TOKE
 echo "Installing npm global packages..."
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
-npm install -g opencode-ai typescript typescript-language-server yaml-language-server pnpm
+npm install -g typescript typescript-language-server yaml-language-server pnpm
+
+echo "Installing opencode v2..."
+# opencode-ai on npm and opencode.ai/install still ship v1; v2 has its own installer.
+npm uninstall -g opencode-ai >/dev/null 2>&1 || true
+curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+mkdir -p ~/.local/bin
+ln -sf ~/.opencode/bin/opencode ~/.local/bin/opencode
 
 echo "Installing claude code"
 curl -fsSL https://claude.ai/install.sh | bash
