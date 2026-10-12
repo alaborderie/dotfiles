@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GNOME keybinds — Hyprland-like layout for Ubuntu 24.04 + Pop Shell
+# GNOME keybinds — Hyprland-like layout for Ubuntu 24.04
 # Uses `dconf write` because `gsettings set` is unreliable for some keybinding
 # schemas on Ubuntu 24.04 GNOME (returns success but does not persist).
 # Idempotent: re-running just resets the same values.
@@ -44,17 +44,11 @@ dw "$SHELL_KEYS/show-screenshot-ui" "['<Alt>s', 'Print']"
 dw "$WM/begin-move" "@as []"
 dw "$WM/activate-window-menu" "@as []"
 
-# --- Screen lock: restore default Super+L (Pop Shell's configure.sh moves it to Super+Escape) ---
-dw "$MEDIA/screensaver" "['<Super>l']"
-
 # --- Mouse: ALT + left-drag to move window ---
 dw "$WMPREFS/mouse-button-modifier" "'<Alt>'"
 
 # --- Resize: ALT_R not distinguishable in GNOME, fallback on Super+R (interactive resize) ---
 dw "$WM/begin-resize" "['<Super>r']"
-
-# --- Focus / move tiled windows: handled by Pop Shell (pop-shell-install.sh) ---
-# Alt+arrows or Alt+hjkl for focus; Alt+Shift+... to move.
 
 # --- Custom app launchers (ALT+Return ghostty, etc.) ---
 declare -a CK=(

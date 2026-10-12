@@ -224,9 +224,6 @@ echo "Installing Ulauncher + Catppuccin theme..."
 bash "$(dirname "${BASH_SOURCE[0]}")/.config/gnome/ulauncher-install.sh" ||
   echo "Ulauncher install failed (non-fatal, continuing)"
 
-echo "Installing Pop Shell (dwindle tiling)..."
-bash "$(dirname "${BASH_SOURCE[0]}")/.config/gnome/pop-shell-install.sh" ||
-  echo "Pop Shell install failed (non-fatal, continuing)"
 
 echo "Applying GNOME keybinds..."
 if command -v gsettings >/dev/null 2>&1; then
