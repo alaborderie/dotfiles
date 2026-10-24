@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+latest=$(ls -1t "$HOME"/Applications/T3-Code-*.AppImage 2>/dev/null | head -n1 || true)
+if [[ -z "$latest" ]]; then
+  notify-send "T3 Code" "No T3-Code-*.AppImage found in ~/Applications" 2>/dev/null || true
+  exit 1
+fi
+export T3CODE_TELEMETRY_ENABLED=false
+exec "$latest" --no-sandbox "$@"

@@ -1,0 +1,17 @@
+# LiteLLM proxy pour opencode — Kimi-K2.6 via AI Hub (APIM Azure)
+# Lancer : litellm --config ~/.config/opencode/litellm_config.yml --port 4000
+model_list:
+  - model_name: kimi-k2.6
+    litellm_params:
+      model: azure/PKS_FRC_APP_AIHUB-REGISTRY-DOC_HPRD_GS_KIMI-K2.6_2026-04-20
+      api_base: https://aa02backaig-apim-01.azure-api.net/pks-aihub-registry-doc
+      api_key: "<<TO_FILL>>"        # clé APIM (auth: key)
+      api_version: "2025-03-01-preview"
+    model_info:
+      base_model: kimi-k2.6
+    # quota du déploiement : 2M TPM / 2k RPM
+    tpm: 2000000
+    rpm: 2000
+
+general_settings:
+  master_key: nicotest

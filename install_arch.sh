@@ -157,6 +157,18 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
 nvm install --lts
 
+echo "Installing AI coding agents (opencode v2, codex, claude code)..."
+npm install -g @opencode/cli @openai/codex
+curl -fsSL https://claude.ai/install.sh | bash
+
+echo "Installing T3 Code nightly (AppImage in ~/Applications)..."
+yay -Sy --needed fuse2
+mkdir -p "$HOME/.local/bin"
+install -m 0755 ".local/bin/t3code-latest" "$HOME/.local/bin/t3code-latest"
+install -m 0755 ".local/bin/t3code-update" "$HOME/.local/bin/t3code-update"
+"$HOME/.local/bin/t3code-update" ||
+  echo "T3 Code nightly install failed (non-fatal, continuing)"
+
 
 echo "Configuring hibernate delay..."
 sudo sed -i 's/.*HibernateDelaySec=.*/HibernateDelaySec=900/g' /etc/systemd/sleep.conf
@@ -164,4 +176,3 @@ sudo sed -i 's/.*HibernateDelaySec=.*/HibernateDelaySec=900/g' /etc/systemd/slee
 echo ""
 echo "=== Arch Linux setup complete ==="
 echo "NOTE: Log out and back in for docker group and default shell changes to take effect."
-echo "NOTE: opencode is not installed. For v2, run: curl -fsSL https://opencode.ai/v2/install | bash"

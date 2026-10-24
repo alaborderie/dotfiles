@@ -98,6 +98,7 @@ cp .config_work/claude/settings.json ~/.claude/settings.json
 cp .config_work/claude/CLAUDE.md ~/.claude/CLAUDE.md
 cp .config_work/claude/RTK.md ~/.claude/RTK.md
 cp .config_work/opencode/opencode.json ~/.config/opencode/opencode.json
+cp .config_work/opencode/litellm_config.yml ~/.config/opencode/litellm_config.yml
 cp .config_work/opencode/plugins/rtk.ts ~/.config/opencode/plugins/rtk.ts
 cat > ~/.config/opencode/.gitignore <<'EOF'
 node_modules
@@ -111,21 +112,12 @@ echo "WARNING: secrets in copied configs are placeholders <<TO_FILL>>."
 echo "  edit the following files and replace <<TO_FILL>> with real tokens:"
 echo "    ~/.claude.json                    (AZURE_DEVOPS_PAT, github Authorization)"
 echo "    ~/.config/opencode/opencode.json  (JIRA_API_TOKEN, CONFLUENCE_API_TOKEN, AZURE_DEVOPS_PAT)"
+echo "    ~/.config/opencode/litellm_config.yml (AI Hub api_key)"
 
 echo "Installing npm global packages..."
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
 npm install -g typescript typescript-language-server yaml-language-server pnpm
-
-echo "Installing opencode v2..."
-# opencode-ai on npm and opencode.ai/install still ship v1; v2 has its own installer.
-npm uninstall -g opencode-ai >/dev/null 2>&1 || true
-curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
-mkdir -p ~/.local/bin
-ln -sf ~/.opencode/bin/opencode ~/.local/bin/opencode
-
-echo "Installing claude code"
-curl -fsSL https://claude.ai/install.sh | bash
 
 echo "Installing rtk..."
 curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh

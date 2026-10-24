@@ -153,12 +153,17 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
 nvm install --lts
 
-echo "Installing opencode v2..."
-# opencode-ai on npm and opencode.ai/install still ship v1; v2 has its own installer.
+echo "Installing AI coding agents (opencode v2, codex)..."
 npm uninstall -g opencode-ai >/dev/null 2>&1 || true
-curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
-mkdir -p ~/.local/bin
-ln -sf ~/.opencode/bin/opencode ~/.local/bin/opencode
+npm install -g @opencode/cli @openai/codex
+
+echo "Installing T3 Code nightly (AppImage in ~/Applications)..."
+sudo apt install -y libfuse2t64
+mkdir -p "$HOME/.local/bin"
+install -m 0755 "$(dirname "${BASH_SOURCE[0]}")/.local/bin/t3code-latest" "$HOME/.local/bin/t3code-latest"
+install -m 0755 "$(dirname "${BASH_SOURCE[0]}")/.local/bin/t3code-update" "$HOME/.local/bin/t3code-update"
+"$HOME/.local/bin/t3code-update" ||
+  echo "T3 Code nightly install failed (non-fatal, continuing)"
 
 echo "Installing rustup and stable toolchain..."
 if ! command -v rustup >/dev/null 2>&1 && [ ! -f "$HOME/.cargo/env" ]; then
@@ -224,6 +229,9 @@ echo "Installing Ulauncher + Catppuccin theme..."
 bash "$(dirname "${BASH_SOURCE[0]}")/.config/gnome/ulauncher-install.sh" ||
   echo "Ulauncher install failed (non-fatal, continuing)"
 
+echo "Installing Forge (i3-like tiling)..."
+bash "$(dirname "${BASH_SOURCE[0]}")/.config/gnome/forge-install.sh" ||
+  echo "Forge install failed (non-fatal, continuing)"
 
 echo "Applying GNOME keybinds..."
 if command -v gsettings >/dev/null 2>&1; then

@@ -13,8 +13,8 @@
         "apiKey": "nicotest"
       },
       "models": {
-        "kimi-k2.5": {
-          "modelID": "kimi-k2.5"
+        "kimi-k2.6": {
+          "modelID": "kimi-k2.6"
         }
       }
     }

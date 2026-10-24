@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Download the newest T3 Code nightly AppImage into ~/Applications, drop older
+# ones, and register the t3code-latest launcher as a desktop entry.
+set -euo pipefail
+
+APP_DIR="$HOME/Applications"
+
+case "$(uname -m)" in
+  x86_64) arch=x86_64 ;;
+  aarch64 | arm64) arch=arm64 ;;
+  *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+esac
+
+url=$(curl -fsSL "https://api.github.com/repos/pingdotgg/t3code/releases?per_page=20" |
+  python3 -c '
+import json, sys
+suffix = "-" + sys.argv[1] + ".AppImage"
+for release in json.load(sys.stdin):
+    if "nightly" not in release["tag_name"]:
+        continue
+    for asset in release["assets"]:
+        if asset["name"].endswith(suffix):
+            print(asset["browser_download_url"])
+            sys.exit()
+' "$arch")
+
+if [ -z "$url" ]; then
+  echo "No T3 Code nightly AppImage found for $arch" >&2
+  exit 1
+fi
+
+name=$(basename "$url")
+mkdir -p "$APP_DIR"
+if [ -f "$APP_DIR/$name" ]; then
+  echo "$name already installed"
+else
+  echo "Downloading $name..."
+  curl -fL -o "$APP_DIR/$name.part" "$url"
+  chmod +x "$APP_DIR/$name.part"
+  mv "$APP_DIR/$name.part" "$APP_DIR/$name"
+fi
+find "$APP_DIR" -maxdepth 1 -name 'T3-Code-*.AppImage' ! -name "$name" -delete
+
+mkdir -p "$HOME/.local/share/applications"
+cat >"$HOME/.local/share/applications/t3code-nightly.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=T3 Code (Nightly)
+Comment=T3 Code desktop build — launches the newest AppImage in ~/Applications
+Exec="$HOME/.local/bin/t3code-latest" %U
+Icon=t3code
+Terminal=false
+StartupWMClass=t3code
+StartupNotify=true
+MimeType=x-scheme-handler/t3code;
+Categories=Development;
+Keywords=t3;t3code;agent;code;
+DESKTOP
+update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+
+echo "T3 Code nightly ready: $APP_DIR/$name (re-run t3code-update to upgrade)"
