@@ -9,16 +9,27 @@ SCHEMA=/org/gnome/shell/extensions/forge
 KEYS=$SCHEMA/keybindings
 
 # --- Download the build matching the running GNOME Shell from extensions.gnome.org ---
+# EGO lags behind new GNOME releases (it falls back to an older, "OUT OF DATE"
+# build), so when it has no exact match, build from the GitHub main branch.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 download_path=$(curl -fsSL "https://extensions.gnome.org/extension-info/?uuid=$EXT_UUID&shell_version=$SHELL_MAJOR" |
-  python3 -c 'import json,sys; print(json.load(sys.stdin)["download_url"])')
-curl -fsSL -o "$tmp/forge.zip" "https://extensions.gnome.org$download_path"
-gnome-extensions install --force "$tmp/forge.zip"
+  python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["download_url"] if sys.argv[1] in d["shell_version_map"] else "")' "$SHELL_MAJOR")
+if [ -n "$download_path" ]; then
+  curl -fsSL -o "$tmp/forge.zip" "https://extensions.gnome.org$download_path"
+  gnome-extensions install --force "$tmp/forge.zip"
+else
+  echo "No Forge build for GNOME $SHELL_MAJOR on extensions.gnome.org, building from GitHub main..."
+  sudo apt install -y make gettext libglib2.0-bin
+  git clone -q --depth 1 https://github.com/forge-ext/forge.git "$tmp/forge"
+  rm -rf "$HOME/.local/share/gnome-shell/extensions/$EXT_UUID"
+  make -C "$tmp/forge" build install
+fi
 
 # --- Disable conflicting tiling extensions ---
 gnome-extensions disable tiling-assistant@ubuntu.com    2>/dev/null || true
 gnome-extensions disable tilingshell@ferrarodomenico.com 2>/dev/null || true
+gnome-extensions disable pop-shell@system76.com          2>/dev/null || true
 
 # --- Enable Forge (on Wayland the shell only loads it after a log out / log back in) ---
 gnome-extensions enable "$EXT_UUID" 2>/dev/null ||
