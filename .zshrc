@@ -18,8 +18,9 @@ fi
 # theme: robbyrussell (default, minimal, plays nice with starship if active)
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
-# zsh-syntax-highlighting must be last; zsh-nvm lazy-loads nvm
-export NVM_LAZY_LOAD=true
+# zsh-syntax-highlighting must be last. zsh-nvm loads nvm at startup: lazy loading
+# leaves wrappers that break in agent shell snapshots.
+export NVM_LAZY_LOAD=false
 plugins=(
   git
   zsh-nvm
