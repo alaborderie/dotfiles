@@ -39,5 +39,32 @@
   },
   "websearch": {
     "provider": "parallel"
+  },
+  "providers": {
+    "jarvis": {
+      "name": "Jarvis",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://jarvis:8081/v1"
+      },
+      "models": {
+        "qwen4-uncensored": {
+          "name": "Qwen4 Uncensored",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          }
+        }
+      }
+    }
   }
 }
