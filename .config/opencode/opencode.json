@@ -45,13 +45,13 @@
       "name": "Jarvis",
       "package": "@ai-sdk/openai-compatible",
       "settings": {
-        "baseURL": "http://jarvis:8081/v1"
+        "baseURL": "http://jarvis:8082/v1"
       },
       "models": {
-        "qwen4-uncensored": {
-          "name": "Qwen4 Uncensored",
+        "inkling-2-mini-uncensored": {
+          "name": "Inkling 2 Mini Uncensored",
           "limit": {
-            "context": 32768,
+            "context": 131072,
             "output": 8192
           },
           "capabilities": {
